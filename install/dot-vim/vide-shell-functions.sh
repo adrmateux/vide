@@ -5,16 +5,7 @@
 vs(){
   local RC=$(ps aux | grep "[v]i.*--servername $VI_SERVER")
   if [ -z "$RC" ]; then
-    local NEW_TAB='-c ":echo \"Loading VIDE DBs ...\""'
-    if [ -n "$1" ]; then
-      if [ "$1" = "debug" ]; then
-        printf "Debug mode.\n"
-        DEBUG="-V9"
-      else
-        NEW_TAB="-c :tabnew $*"
-      fi
-      echo "Command: $NEW_TAB"
-    fi
+    local VI_CMD
     if [ "$VI_SERVER" = "vide" ]; then
       # vide is the c/c++/any language editor. The path bellow will be used by _vsfilefind/_vstags/...
       if [ -e "./tags" -a -e "./cscope.files" ]; then
@@ -23,18 +14,8 @@ vs(){
         printf "\n\nWARNING: No tags or cscope.files found!\n\n"
       fi
     fi
-    if command -v screen && [ -n "$USE_GNU_SCREEN" ]; then
-       LAUNCH_WITH_SCREEN="screen"
-       SCREEN_ARG_1="-S"
-       SCREEN_ARG_2=$VI_SERVER
-       # For screen to work with vi, without resorting to `set t_ut=` and `redraw!` on normal mode.
-       # ~/.screenrc 
-       # altscreen on
-       # defbce on
-       # set term=screen-256color
-    fi
     export TERM=xterm-256color
-    $LAUNCH_WITH_SCREEN $SCREEN_ARG_1 $SCREEN_ARG_2 vim $DEBUG --servername $VI_SERVER -c "source ~/.vim/viderc.vim" -c ":echo \"Loading VIDE DBs ...\"" -c ":call Start_ide()" -c ":view ~/.vim/doc/vide.md" $NEW_TAB
+    $LAUNCH_WITH_SCREEN $SCREEN_ARG_1 $SCREEN_ARG_2 vim --servername $VI_SERVER -c "source ~/.vim/viderc.vim" -c ":echo \"Loading VIDE DBs ...\"" -c ":call Start_ide()" $*  
   else
     printf "Vim server (VI_SERVER=$VI_SERVER) already running!"
   fi

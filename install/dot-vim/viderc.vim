@@ -45,7 +45,10 @@ function! s:Setup_core_editor_settings()
   set listchars=tab:>-,trail:~,nbsp:_
 
   " Set system clipboard: https://vim.fandom.com/wiki/Accessing_the_system_clipboard
+  set clipmethod=wayland,x11
   set clipboard=unnamedplus
+  set mouse=a
+
 
   " Problems with HOME/END/PGDN/PGUP if not set
   set term=xterm-256color
